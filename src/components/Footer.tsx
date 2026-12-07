@@ -3,9 +3,9 @@ export default function Footer() {
     const year = new Date().getFullYear();
 
     return (
-        <footer className="w-full border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 text-gray-400">
+        <footer className="relative z-10 w-full border-t border-white/10 py-10 px-4 sm:px-6 lg:px-8 text-gray-400">
             <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 sm:flex-row sm:justify-between">
-                <p className="text-sm">© {year} Liam Mesrefoglu. All rights reserved.</p>
+                <p className="text-sm" suppressHydrationWarning>© {year} Liam Mesrefoglu. All rights reserved.</p>
 
                 <div className="flex items-center gap-8">
                     <a

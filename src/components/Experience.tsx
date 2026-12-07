@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 type Experience = {
     role: string;
     company: string;
@@ -8,13 +10,23 @@ type Experience = {
 const data: Experience[] = [
     {
         role: "Software Engineer",
+        company: "Confido",
+        period: "Jul 2026 — Present",
+        logo: "/logos/confido.png",
+        bullets: [
+            "Architected an end-to-end SFTP integration on AWS Transfer Family, automating data ingestion, transformation, and exports.",
+            "Built scalable financial data export pipelines across 24 datasets using Snowflake, S3, and Parquet.",
+            "Developed AI-powered financial document processing and ingestion, improving classification and data accuracy.",
+        ],
+    },
+    {
+        role: "Software Engineer",
         company: "DoorDash",
-        period: "Aug 2025 — Present",
+        period: "Jun 2025 — Mar 2026",
         logo: "/logos/doordash.png",
         bullets: [
-            "Worked in migrating the codebases of three large companies into a single monolithic platform.",
+            "Worked on migrating the codebases of three large companies into a single monolithic platform.",
             "Architected core data structures for the unified codebase, improving scalability and long-term maintainability.",
-            "Leveraged AI across planning, development, and testing to speed up delivery and improve productivity.",
             "Cut CI times by 40%, fixing timeout bottlenecks and unblocking engineers across the organization.",
         ],
     },
@@ -29,16 +41,14 @@ const data: Experience[] = [
         ],
     },
     {
-        role: "Unity AR/XR Developer",
+        role: "Unity AR & XR Developer",
         company: "Mawari",
         period: "Sept 2024 — Dec 2024",
         logo: "/logos/mawari.png",
         bullets: [
-            "Developed XR/AR applications in Unity (C#) with OpenXR, ARCore, and ARKit.",
-            "Implemented custom mathematical algorithms for advanced functionality.",
-            "Designed demo apps & UIs for Quest 3, Magic Leap 2, XReal, and Apple Vision Pro.",
-            "Harnessed compute shaders to move calculations to the GPU, boosting FPS ≈ 2.5×.",
-            "Created Bash/Shell automation to speed up testing by 4-5×.",
+            "Developed cross-platform AR/XR apps using Unity and C#, delivering demos on Quest 3 and Vision Pro.",
+            "Implemented GPU compute shaders to boost FPS by 2.5×, vastly improving real-time performance.",
+            "Automated end-to-end testing with Bash scripts, cutting QA time by 80% and accelerating releases.",
         ],
     },
     {
@@ -47,11 +57,9 @@ const data: Experience[] = [
         period: "Jan 2023 — Dec 2023",
         logo: "/logos/faire.png",
         bullets: [
-            "Owned a project with ≈ $0.7 M annual impact as the directly responsible engineer.",
-            "Kept stakeholders up-to-date through regular written & verbal communication.",
-            "Architected backend features in Kotlin/Java: email compilers, backfills, events, jobs.",
-            "Built 20+ RESTful API endpoints in Kotlin for the front-end.",
-            "Reviewed and provided feedback on 50+ pull requests.",
+            "Managed backend design for a $0.7M annual impact project, defining services and data flows.",
+            "Built core Java/Kotlin services: email compilers, backfills, event processors, jobs, and tasks.",
+            "Created 20+ REST API endpoints for frontend integration, utilizing CI/CD pipelines.",
         ],
     },
     {
@@ -69,40 +77,37 @@ const data: Experience[] = [
 
 export default function Experience() {
     return (
-        <section id="experience" className="py-18 items-center justify-center flex flex-col">
+        <section id="experience" className="relative z-10 scroll-mt-20 flex flex-col items-center justify-center pt-10 pb-18 md:pt-18">
             <h2 className="mb-16 text-5xl font-bold tracking-tight">Experience</h2>
 
             <div className="space-y-12">
                 {data.map((item, idx) => (
-                    <>
-                        <div className="relative flex items-center gap-8" key={idx}>
-                            {idx % 2 ? (
-                                <img src={item.logo} alt={item.company + " logo"} className="h-40 w-40" />
-                            ) : (
-                                <></>
-                            )}
-                            <div className={"relative " + (idx % 2 ? "flex-none ml-auto" : "flex-1")}>
-                                <article key={idx} className="text-left">
-                                    <h3 className="text-2xl font-semibold text-white">{item.role}</h3>
-                                    <p className="mt-0.5 text-lg text-gray-400">
-                                        {item.company} • {item.period}
-                                    </p>
+                    <Fragment key={item.company}>
+                        <div
+                            className={`flex flex-col items-center gap-6 md:gap-8 ${
+                                idx % 2 ? "md:flex-row-reverse" : "md:flex-row"
+                            }`}
+                        >
+                            <article className="flex-1 text-left">
+                                <h3 className="text-2xl font-semibold text-white">{item.role}</h3>
+                                <p className="mt-0.5 text-lg text-gray-400">
+                                    {item.company} • {item.period}
+                                </p>
 
-                                    <ul className="mt-3 space-y-1 pl-5 text-md text-gray-300">
-                                        {item.bullets.map((line, i) => (
-                                            <li key={i}>{"• " + line}</li>
-                                        ))}
-                                    </ul>
-                                </article>
-                            </div>
-                            {idx % 2 ? (
-                                <></>
-                            ) : (
-                                <img src={item.logo} alt={item.company + " logo"} className="h-40 w-40" />
-                            )}
+                                <ul className="mt-3 space-y-1 pl-5 text-md text-gray-300">
+                                    {item.bullets.map((line, i) => (
+                                        <li key={i}>{"• " + line}</li>
+                                    ))}
+                                </ul>
+                            </article>
+                            <img
+                                src={item.logo}
+                                alt={item.company + " logo"}
+                                className="order-first h-24 w-24 shrink-0 object-contain md:order-none md:h-40 md:w-40"
+                            />
                         </div>
                         {idx !== data.length - 1 && <div className="w-full h-[0.01em] bg-white" />}
-                    </>
+                    </Fragment>
                 ))}
             </div>
         </section>

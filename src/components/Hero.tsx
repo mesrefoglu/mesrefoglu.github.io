@@ -1,7 +1,7 @@
 export default function Hero() {
     return (
-        <section className="flex min-h-screen w-full flex-col items-center justify-center relative z-10 flex min-h-screen flex-col items-center justify-center px-4 text-center">
-            <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl md:text-7xl text-pendulum">
+        <section className="relative z-10 flex min-h-svh w-full flex-col items-center justify-center px-4 text-center">
+            <h1 className="max-w-4xl text-4xl font-extrabold tracking-tight text-pendulum sm:text-6xl md:text-7xl">
                 Liam Mesrefoglu
             </h1>
             <p className="mt-6 max-w-2xl text-lg text-gray-300 sm:text-2xl">Problem Solving Engineer</p>
@@ -13,7 +13,7 @@ export default function Hero() {
                     Projects
                 </a>
                 <a
-                    href="mailto:mesrefoglu@gmail.com"
+                    href="mailto:liam.mesrefoglu@gmail.com"
                     className="rounded-md border border-gray-400 px-8 py-3 text-lg font-semibold text-gray-100 transition-colors hover:bg-gray-700"
                 >
                     Contact

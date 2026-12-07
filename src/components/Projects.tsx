@@ -69,13 +69,13 @@ const projects: Project[] = [
 
 export default function Projects() {
     return (
-        <section id="projects" className="flex flex-col items-center justify-center w-full py-20">
+        <section id="projects" className="relative z-10 scroll-mt-20 flex flex-col items-center justify-center w-full py-20">
             <h2 className="mb-16 text-5xl font-bold tracking-tight">Projects</h2>
 
-            <div className="grid w-full max-w-6xl gap-10 grid-cols-2">
-                {projects.map((p, idx) => (
+            <div className="grid w-full max-w-6xl grid-cols-1 gap-10 md:grid-cols-2">
+                {projects.map((p) => (
                     <a
-                        key={idx}
+                        key={p.name}
                         href={p.link}
                         target="_blank"
                         className="rounded-lg border-2 border-white/50 p-6 hover:border-[var(--pendulum-color)] hover:bg-white/5"
@@ -87,7 +87,7 @@ export default function Projects() {
                             {p.stack.map((tech, i) => (
                                 <li
                                     key={i}
-                                    className="rounded border border-pendulum bg-white/5 px-2 py-0.5 text-xs text-gray-200 group-hover:border-pendulum"
+                                    className="rounded border border-pendulum bg-white/5 px-2 py-0.5 text-xs text-gray-200"
                                 >
                                     {tech}
                                 </li>

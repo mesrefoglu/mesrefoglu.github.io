@@ -24,7 +24,6 @@ const DoublePendulum: React.FC = () => {
         };
 
         updateCanvasSize();
-        window.addEventListener("resize", updateCanvasSize);
 
         const g = 10;
         const m1 = 1;
@@ -46,16 +45,19 @@ const DoublePendulum: React.FC = () => {
         let rafId: number;
 
         let color = 0;
-        let colorChange = 0.001;
+        let colorDirection = 1;
+        const COLOR_SPEED = 0.06; // full sweep per ~16.7s, independent of frame rate
         const TRAIL_HOLD_MS = 5000;
         const TRAIL_LIFETIME_MS = 30000;
 
         trailCtx.fillStyle = "#000";
         trailCtx.fillRect(0, 0, trailCanvas.width / DPR, trailCanvas.height / DPR);
 
-        let prevX2: number | null = null;
-        let prevY2: number | null = null;
-        const trailSegments: { x1: number; y1: number; x2: number; y2: number; createdAt: number; color: string }[] = [];
+        // Trail points are stored relative to the pivot in units of L1, so resizing the window
+        // rescales and re-centres the existing trail along with the pendulum.
+        let prevU: number | null = null;
+        let prevV: number | null = null;
+        const trailSegments: { u1: number; v1: number; u2: number; v2: number; createdAt: number; color: string }[] = [];
 
         const step = () => {
             const now = performance.now();
@@ -99,9 +101,9 @@ const DoublePendulum: React.FC = () => {
             const x2 = x1 + L2 * sin(a2);
             const y2 = y1 + L2 * cos(a2);
 
-            color += colorChange;
+            color += colorDirection * COLOR_SPEED * frameTime;
             if (color > 1 || color < 0) {
-                colorChange *= -1;
+                colorDirection *= -1;
                 color = Math.max(0, Math.min(1, color));
             }
             const rColor = Math.floor(255 * color);
@@ -114,8 +116,10 @@ const DoublePendulum: React.FC = () => {
             trailCtx.fillStyle = "#000";
             trailCtx.fillRect(0, 0, trailCanvas.width / DPR, trailCanvas.height / DPR);
 
-            if (prevX2 !== null && prevY2 !== null) {
-                trailSegments.push({ x1: prevX2, y1: prevY2, x2, y2, createdAt: now, color: rgb });
+            const u2 = (x2 - originX) / L1;
+            const v2 = (y2 - originY) / L1;
+            if (prevU !== null && prevV !== null) {
+                trailSegments.push({ u1: prevU, v1: prevV, u2, v2, createdAt: now, color: rgb });
             }
 
             while (trailSegments.length && now - trailSegments[0].createdAt > TRAIL_LIFETIME_MS) {
@@ -133,13 +137,13 @@ const DoublePendulum: React.FC = () => {
                 trailCtx.globalAlpha = alpha;
                 trailCtx.strokeStyle = segment.color;
                 trailCtx.beginPath();
-                trailCtx.moveTo(segment.x1, segment.y1);
-                trailCtx.lineTo(segment.x2, segment.y2);
+                trailCtx.moveTo(originX + segment.u1 * L1, originY + segment.v1 * L1);
+                trailCtx.lineTo(originX + segment.u2 * L1, originY + segment.v2 * L1);
                 trailCtx.stroke();
             }
             trailCtx.globalAlpha = 1;
-            prevX2 = x2;
-            prevY2 = y2;
+            prevU = u2;
+            prevV = v2;
 
             rodsCtx.clearRect(0, 0, rodsCanvas.width / DPR, rodsCanvas.height / DPR);
 
@@ -188,7 +192,6 @@ const DoublePendulum: React.FC = () => {
 
         return () => {
             cancelAnimationFrame(rafId);
-            window.removeEventListener("resize", updateCanvasSize);
             window.removeEventListener("resize", handleResize);
             document.removeEventListener("visibilitychange", handleVisibility);
         };

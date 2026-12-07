@@ -13,11 +13,11 @@ export default function App() {
             <DoublePendulum />
 
             <Header />
-            <Hero />
-
-            <Experience />
-            <Projects />
-
+            <main>
+                <Hero />
+                <Experience />
+                <Projects />
+            </main>
             <Footer />
         </>
     );
